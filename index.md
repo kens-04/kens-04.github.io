@@ -1,4 +1,6 @@
-**New post:** [Ten Cities, One Year: Collecting U.S. Weather Data with Python](data-acquisition-weather-2025.html) · November 6, 2026
+**New post:** [Protecting Attention for Better Data Science: A Reflection on Deep Work](book-reflection-deep-work.html) · November 30, 2026
+
+**Earlier post:** [Ten Cities, One Year: Collecting U.S. Weather Data with Python](data-acquisition-weather-2025.html) · November 6, 2026
 
 ---
 

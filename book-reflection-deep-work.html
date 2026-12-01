@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protecting Attention for Better Data Science | Kensho Okamoto</title>
+<meta name="description" content="A reflection on Cal Newport's Deep Work, careful data analysis, and practical plans for developing WeatherLens.">
+<meta name="author" content="Kensho Okamoto">
+<link rel="canonical" href="https://kens-04.github.io/book-reflection-deep-work.html">
+<style>
+:root{color-scheme:light;--ink:#20333d;--muted:#52636c;--accent:#176b87}*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font:18px/1.8 system-ui,-apple-system,sans-serif}main{max-width:850px;margin:auto;padding:38px 28px 72px}a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid #c07839;outline-offset:4px}nav{font-size:15px;margin-bottom:44px}h1{font:600 clamp(34px,5.5vw,51px)/1.15 Georgia,serif;letter-spacing:-.9px;margin:14px 0 18px;max-width:760px}h2{font-size:25px;line-height:1.35;margin:38px 0 14px}p{margin:18px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase}.subtitle{color:var(--muted);font-size:20px;margin:0 0 20px}.meta{font-size:14px;color:var(--muted)}header{border-bottom:1px solid #d2dce0;padding-bottom:24px;margin-bottom:30px}.book{border-left:3px solid var(--accent);padding:8px 18px;background:#edf4f6;font-size:16px;line-height:1.6}.book strong{display:block}article p:first-child{font-size:20px}cite{font-style:italic}footer{margin-top:44px;border-top:1px solid #d2dce0;padding-top:12px;font-size:15px;line-height:1.65}footer h2{font-size:21px;margin-top:16px}footer li{padding-left:5px;margin:14px 0;overflow-wrap:anywhere}footer ol{padding-left:22px}[id]{scroll-margin-top:24px}@media(max-width:550px){main{padding:24px 21px 48px}body{font-size:17px}.subtitle{font-size:18px}nav{margin-bottom:32px}h2{font-size:23px}}@media print{main{max-width:none;padding:0}nav{display:none}body{font-size:11pt;background:white}a{color:inherit}h2{break-after:avoid}p{orphans:3;widows:3}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Blog navigation"><a href="/">← Kensho's blog</a></nav>
+<header>
+<div class="eyebrow">STAT 386 · Book Reflection</div>
+<h1>Protecting Attention for Better Data Science</h1>
+<p class="subtitle">What <cite>Deep Work</cite> means for careful analysis and my WeatherLens project</p>
+<p class="meta">Kensho Okamoto · <time datetime="2026-11-30">November 30, 2026</time> · About 6 minutes</p>
+<div class="book"><strong>Book: Deep Work: Rules for Focused Success in a Distracted World</strong>Cal Newport · Grand Central Publishing · 2016</div>
+</header>
+<article>
+<p>A weather dataset can contain thousands of rows, but one small decision can change the story it tells. A precipitation total answers a different question from the number of wet days. An average of daily maximum wind speeds is different from an average of all wind measurements. For me, these distinctions make concentration a practical part of data science. Getting the code to run is only one step. I also need to understand what it calculates.</p>
+<p>Cal Newport's <cite>Deep Work: Rules for Focused Success in a Distracted World</cite> (2016) offers a useful way to think about this responsibility. He describes deep work as sustained, undistracted effort on mentally demanding tasks. The book argues that this ability matters for learning difficult skills and producing valuable work. <a href="#ref-book" aria-label="Reference 1">[1]</a> My main takeaway is that I should judge a work session by the question I resolved or the result I verified, rather than simply by the time I spent at my computer.</p>
+
+<h2>Why switching tasks costs more than time</h2>
+<p>One example in Chapter 1 concerns organizational psychologist Adam Grant. Newport describes how Grant groups demanding research activities into protected stretches of time. Instead of constantly alternating between different responsibilities, he creates periods dedicated to a particular task. <a href="#ref-excerpt" aria-label="Reference 2">[2]</a> I find the underlying principle more useful than the exact schedule. As a student, I do not need several uninterrupted days to try it. I can begin with one clearly defined problem.</p>
+<p>The same chapter discusses Sophie Leroy's research on attention residue: when people change tasks, some attention can remain attached to the previous activity. Newport uses this research to explain why frequent switching can interfere with demanding work. <a href="#ref-excerpt" aria-label="Reference 2">[2]</a> For data analysis, I interpret this as a reason to protect the reasoning surrounding the code. A function may involve assumptions about missing values, units, and which records belong in a calculation. Those assumptions need to remain visible while I work.</p>
+<p>For example, my existing weather dataset uses a threshold of at least one millimeter to define a wet day. If I create a reusable function, I need to decide what happens when precipitation is missing. Treating an unknown amount as a dry day would produce a misleading frequency. A focused session could examine that single issue, create a small test dataset, and document the decision. That is a concrete result, even if the session produces only a few lines of code.</p>
+
+<h2>Make the goal smaller and the reasoning clearer</h2>
+<p>In Part 2, Newport's first rule, <em>Work Deeply</em>, emphasizes routines and deliberate scheduling. His second, <em>Embrace Boredom</em>, treats concentration as an ability to train rather than something that appears whenever it is needed. <a href="#ref-rules" aria-label="Reference 3">[3]</a> I connect these ideas to how I want to develop WeatherLens, my planned Python package for comparing weather across cities.</p>
+<p>“Work on the package” is too broad to guide a useful session. A better goal is to decide how the seasonal summary should handle incomplete data. Should it return a result when a city has only ten recorded days in a season? Should it display the number of available observations? These questions require judgment before implementation. I would rather finish one function with clear behavior than add several functions whose results are difficult to explain.</p>
+<p>My plan is to begin with three 45-minute sessions each week. Before each session, I will write one question and a condition for finishing. I will keep the relevant code, data, and documentation available and put unrelated notifications aside. If another task comes to mind, I will note it for later. At the end, I will record what changed, what I checked, and the next unresolved question.</p>
+<p>This is a routine I want to try, not a claim that one schedule works for everyone. I would evaluate it after two weeks by looking at completed checks and unresolved problems. Counting minutes alone could turn concentration into another misleading measure of productivity.</p>
+
+<h2>Use technology with a specific purpose</h2>
+<p>Newport's third rule, <em>Quit Social Media</em>, challenges the idea that any possible benefit is enough to justify using a digital tool. He proposes evaluating tools against the goals that matter most. <a href="#ref-rules" aria-label="Reference 3">[3]</a> I think this question applies beyond social media: what job is this tool doing for my project?</p>
+<p>GitHub, for example, has a clear purpose in WeatherLens. It can preserve changes, organize issues, and help another person reproduce the analysis. Reading documentation can also be essential. However, collecting more tutorials would not automatically improve my understanding of how to validate dates or calculate a seasonal mean. I want to use a specific technical question to guide what I search for and stop when I can explain and test the answer.</p>
+<p>This also changes how I think about progress. A new chart or a longer script is visible. Checking whether a denominator is appropriate is less visible, but it may matter more. My <a href="data-acquisition-weather-2025.html">weather acquisition project</a> compares ten cities during 2025. A reliable comparison needs more than attractive plots: it needs consistent units, explicit definitions, and careful interpretation of what one year can show.</p>
+
+<h2>Where I would qualify Newport's advice</h2>
+<p>I agree with protecting attention, but I would not treat the book's productivity examples as proof that concentration alone explains success. Grant's example is persuasive as an illustration. It does not isolate focus from experience, resources, or other working conditions. Newport's discussion gives me a strategy worth testing, not a guarantee of a particular outcome. <a href="#ref-excerpt" aria-label="Reference 2">[2]</a></p>
+<p>I also think data science complicates the distinction between deep and shallow work. The fourth rule, <em>Drain the Shallows</em>, encourages limiting less demanding obligations so that they do not consume the day. <a href="#ref-rules" aria-label="Reference 3">[3]</a> Yet a short conversation about what a variable means can prevent hours of incorrect analysis. Responding to a collaborator, asking a question, or clarifying a requirement can be important even when the activity does not require prolonged concentration.</p>
+<p>For that reason, I would protect working time while keeping clear opportunities for feedback. An individual project still benefits from another person's questions. I do not want concentration to become an excuse for avoiding criticism or spending longer on the wrong problem.</p>
+<p>Finally, focused work is not automatically responsible work. Someone can concentrate intensely on an analysis built on a biased sample or a poorly defined question. In WeatherLens, I still need to explain that the weather values are modeled estimates, the cities are a selected sample, and one year does not establish a climate trend. Attention helps me examine these limitations; it does not remove them.</p>
+
+<h2>What I want to carry forward</h2>
+<p>The most useful change I want to make is to connect every work session to evidence of understanding. For a data function, that evidence might be a test covering a missing value. For a graph, it might be an accurate label and a paragraph explaining its limits. For documentation, it might be an example that another student can follow.</p>
+<p><cite>Deep Work</cite> gives me a reason to protect the time needed for those tasks. My goal is to produce analysis I can explain, check, and revise. For a student learning data science, that seems like a more meaningful definition of productivity than staying busy.</p>
+</article>
+
+<footer aria-label="References">
+<h2>References</h2>
+<ol>
+<li id="ref-book">Newport, C. (2016). <cite>Deep Work: Rules for Focused Success in a Distracted World.</cite> Grand Central Publishing. <a href="https://www.hachettebookgroup.com/titles/cal-newport/9781455586691/9781455586691/">Publisher's book information</a>.</li>
+<li id="ref-excerpt">Newport, C. (2016, January 12). <a href="https://knowledge.wharton.upenn.edu/article/deep-work-the-secret-to-achieving-peak-productivity/">Deep Work: The Secret to Achieving Peak Productivity</a>. <cite>Knowledge at Wharton</cite>. Published excerpt from Chapter 1, including the Adam Grant example and discussion of attention residue.</li>
+<li id="ref-rules">Newport, C. (2016, January 5). <a href="https://calnewport.com/the-book-facebook-doesnt-want-you-to-read/">The Book Facebook Doesn't Want You to Read</a>. Author's introduction and annotated table of contents.</li>
+</ol>
+<p><a href="data-acquisition-weather-2025.html">Related post: Ten Cities, One Year</a> · <a href="https://github.com/kens-04/stat386-us-weather-2025">Weather dataset and code</a></p>
+</footer>
+</main></body></html>
